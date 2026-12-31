@@ -6,6 +6,7 @@ from PyQt5.QtGui import QPainter, QPen, QBrush, QPolygonF
 from PyQt5.QtWidgets import QApplication, QWidget
 
 from model.tank import Tank
+
 WIDTH = 900
 HEIGHT = 900
 class Render_tank(QWidget):
@@ -16,7 +17,6 @@ class Render_tank(QWidget):
         self.resize(WIDTH,HEIGHT)
  
     def paintEvent(self, event):
-        # Qt calls this whenever the widget needs repainting
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
         painter.setPen(QPen(Qt.black, 3))
@@ -26,8 +26,3 @@ class Render_tank(QWidget):
         painter.drawPolygon(polygon)
  
  
-if __name__ == "__main__":
-    app = QApplication(sys.argv)
-    canvas = Render_tank(Tank(100,50,200 ,80,200,80,WIDTH,100,2))
-    canvas.show()
-    sys.exit(app.exec_())

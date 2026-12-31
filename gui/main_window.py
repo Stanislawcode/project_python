@@ -1,14 +1,18 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QWidget, QLabel
+from PyQt5.QtWidgets import QApplication, QMainWindow
 
-app = QApplication(sys.argv)
+from .tank_ui import Render_tank  
+from model.tank import Tank
 
-window = QWidget()
-window.setWindowTitle("Coś")
-window.setGeometry(100,100,400,200)
 
-label = QLabel("Cos tam cos", parent = window)
-label.move(120,80)
+class MainWindow(QMainWindow):
+    def __init__(self, WIDTH, HEIGHT):
+        super().__init__()
+        self.setWindowTitle("Tank")
+        self.resize(WIDTH, HEIGHT)
 
-window.show()
-sys.exit(app.exec())
+        self.canvas = Render_tank(Tank(100,50,200 ,80,200,80,WIDTH,100,2))
+        self.setCentralWidget(self.canvas)  
+
+
+
